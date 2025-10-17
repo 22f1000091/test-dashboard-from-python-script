@@ -1,0 +1,184 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test Brief</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-gradient-start: #1e1e40;
+            --bg-gradient-end: #3b2a55;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --card-border: rgba(255, 255, 255, 0.2);
+            --text-primary: #f0f0f0;
+            --text-secondary: #a0a0c0;
+            --accent-color: #00f2fe;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            color: var(--text-primary);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 550px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 30px 40px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 35px var(--shadow-color);
+            transform-style: preserve-3d;
+            animation: fadeInRotate 1s ease-out forwards;
+            opacity: 0;
+            transform: rotateX(-20deg) rotateY(20deg) scale(0.9);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05) rotateX(0deg) rotateY(0deg);
+            box-shadow: 0 25px 50px var(--shadow-color);
+        }
+
+        @keyframes fadeInRotate {
+            to {
+                opacity: 1;
+                transform: rotateX(0) rotateY(0) scale(1);
+            }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 20px;
+        }
+
+        .card-header svg {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+
+        .card-header h1 {
+            font-weight: 600;
+            font-size: 1.75rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .card-body p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .brief-text {
+            color: var(--accent-color);
+            font-weight: 400;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.1rem;
+            background-color: var(--accent-color);
+            margin-left: 4px;
+            animation: blink 0.7s infinite;
+            position: relative;
+            top: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .card-footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <header class="card-header">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:var(--accent-color); stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#8e2de2; stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path d="M14 20.264C13.633 20.736 13.077 21 12.483 21H5.517C4.126 21 3 19.874 3 18.483V15.517C3 14.923 3.264 14.367 3.736 14L9 8.736C9.472 8.264 10.028 8 10.621 8H17.483C18.874 8 20 9.126 20 10.517V13.38" stroke="url(#iconGradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 3.736C10.367 3.264 10.923 3 11.517 3H18.483C19.874 3 21 4.126 21 5.517V8.483C21 9.077 20.736 9.633 20.264 10L15 15.264C14.528 15.736 13.972 16 13.379 16H6.517C5.126 16 4 14.874 4 13.483V10.62" stroke="url(#iconGradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h1>Brief Received</h1>
+        </header>
+        <div class="card-body">
+            <p>
+                <span id="brief-text-container" class="brief-text"></span><span class="cursor"></span>
+            </p>
+        </div>
+        <footer class="card-footer">
+            <span>Source: Python Script</span>
+            <span>Destination: Hugging Face</span>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const briefText = "This is a test brief sent from a Python script to the Hugging Face deployment.";
+            const container = document.getElementById('brief-text-container');
+            let index = 0;
+
+            function typeWriter() {
+                if (index < briefText.length) {
+                    container.innerHTML += briefText.charAt(index);
+                    index++;
+                    setTimeout(typeWriter, Math.random() * 50 + 30); // Random delay for a more natural typing effect
+                } else {
+                    // Optional: remove cursor after typing is done
+                    const cursor = document.querySelector('.cursor');
+                    if (cursor) {
+                        cursor.style.display = 'none';
+                    }
+                }
+            }
+            
+            // Start the animation after a short delay
+            setTimeout(typeWriter, 1200);
+        });
+    </script>
+
+</body>
+</html>
+```
